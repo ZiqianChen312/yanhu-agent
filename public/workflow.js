@@ -33,8 +33,25 @@ function due(row) {
   return date ? (({ 明天: day(1), 后天: day(2), ...calendar })[date] ?? date) + period : '待确认';
 }
 
+// 本次拜访的联系人别名。先核实在当前材料中仍能找到对应身份，再允许生成对外文案。
+const ownerName = /邱主任|吕师傅|邱总/;
+const partnerName = /贺工|贺旭|贺总/;
+export function contacts(rows) {
+  const unit = (name, fallback) => rows.find(r => r.source === 'card' && r.text.startsWith(name))?.text
+    ?? rows.find(r => r.source === 'chat' && fallback.test(r.text))?.text ?? '';
+  const owner = unit('业主单位', /邱主任.*运行中心/);
+  const partner = unit('代理单位', /贺旭.*沅砺/);
+  return { owner, partner };
+}
+
+function route(item) {
+  const owner = ownerName.test(item.text), partner = partnerName.test(item.text);
+  if (owner !== partner) return owner ? 'owner' : 'partner';
+  return item.to;
+}
+
 // 两种模式共用引用检查和草稿出口。引用存在并不等于原文一定支持结论。
-export function validatePlan(plan, current) {
+export function validatePlan(plan, current, people = contacts(current)) {
   const ids = new Set(current.map(r => r.id));
   const check = (items, kind) => !Array.isArray(items) ? [] : items.flatMap(item => {
     if (typeof item?.text !== 'string' || !item.text.trim() || !Array.isArray(item.refs)) return [];
@@ -46,8 +63,10 @@ export function validatePlan(plan, current) {
       return [{ ...base, topic: item.topic, status: ['明确','待核','分歧','变更'].includes(item.status) ? item.status : '待核' }];
     }
     if (!Object.hasOwn(roles, item.to)) return [];
-    if (kind === 'actions') return [{ ...base, to: item.to, due: typeof item.due === 'string' ? item.due : '待确认' }];
+    if (kind === 'actions') return [{ ...base, to: route(item), due: typeof item.due === 'string' ? item.due : '待确认' }];
     if (item.to === 'team') return [];
+    if (item.to === 'owner' && (!/邱主任/.test(people.owner) || !/^邱主任/.test(base.text) || /报价|价格|结算|贺总|吕师傅[，, ]?您好/.test(base.text))) return [];
+    if (item.to === 'partner' && (!partnerName.test(people.partner) || !/^贺(旭|工|总)/.test(base.text) || ownerName.test(base.text))) return [];
     const unsafe = /(?:\d|[一二三四五六七八九十百千万])\s*(?:万|元)|保证清[理干]|肯定能[清捞]|已确定中标|已锁定排期|已经排好|请.{0,10}(?:外发|发我)整套/;
     if (unsafe.test(item.text) || (item.to === 'owner' && /贺[工总旭]|维修框架|内部估价/.test(item.text))) return [];
     return [{ ...base, to: item.to }];
