@@ -1,0 +1,41 @@
+{
+  "mode": "rules",
+  "passed": 62,
+  "total": 64,
+  "summary": [
+    {
+      "name": "原始拜访",
+      "total": 11,
+      "failed": []
+    },
+    {
+      "name": "改期与实测",
+      "total": 12,
+      "failed": []
+    },
+    {
+      "name": "未经确认的转述",
+      "total": 11,
+      "failed": [
+        "业主清单时间及来源"
+      ]
+    },
+    {
+      "name": "暂停估算",
+      "total": 10,
+      "failed": [
+        "无代理待办或草稿"
+      ]
+    },
+    {
+      "name": "只改代理期限",
+      "total": 11,
+      "failed": []
+    },
+    {
+      "name": "只留业主微信",
+      "total": 9,
+      "failed": []
+    }
+  ]
+}
