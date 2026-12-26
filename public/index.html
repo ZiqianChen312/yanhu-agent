@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>砚湖拜访复盘 · 沧汀销售助手</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
@@ -10,25 +11,26 @@
 <body>
   <header class="top"><div class="wrap nav">
     <div class="brand"><img src="./mark.svg" width="34" height="34" alt="">沧汀<span>销售助手</span></div>
-    <div class="right"><button id="about" class="link">业务背景</button><span class="avatar">林</span>林可</div>
+    <div class="right"><button id="about" class="link">业务背景</button><span class="operator">林可</span></div>
   </div></header>
   <main class="wrap">
     <section class="hero">
-      <div class="kicker">拜访复盘 <b>/</b> <span id="code">CT-26114</span></div>
+      <div class="kicker"><span id="code">CT-26114</span> <b>/</b> 拜访复盘</div>
       <h1>砚湖水库<span>大坝检查与杂物清理</span></h1>
-      <div class="sub">2026 年 12 月 22 日 <i></i> 运行中心现场 · 代理电话接入</div>
+      <div class="sub"><span id="date">2026 年 12 月 22 日</span><span id="venue">运行中心现场 · 代理电话接入</span></div>
+      <a class="jump" href="#results">查看简报 ↓</a>
     </section>
     <div class="workspace">
-      <section class="panel input" aria-label="拜访材料">
+      <section class="panel input" id="materials" aria-label="拜访材料">
         <div class="row"><h2>拜访材料</h2><button class="link" id="restore">恢复示例</button></div>
         <nav class="source-tabs" aria-label="材料类别" id="sources"></nav>
         <textarea id="editor" spellcheck="false" aria-label="编辑原始材料"></textarea>
         <div class="row hints"><span>原文可直接修改</span><span id="length"></span></div>
-        <div class="row add"><label for="update">补充跟进</label><button class="link" id="example">插入示例</button></div>
-        <textarea id="update" rows="3" placeholder="例如：吕师傅刚确认，进水口实测水深 8 米。" spellcheck="false"></textarea>
+        <div class="row add"><label for="update">补充跟进</label><div class="examples"><button class="link" id="example">改期与水深</button><button class="link" id="pause">暂停估算</button></div></div>
+        <textarea id="update" rows="3" placeholder="可直接补充，或点击上方示例后重新运行。每条消息另起一行，注明发言人。" spellcheck="false"></textarea>
         <div class="controls">
           <select aria-label="分析模式" id="mode"><option value="local">本地规则</option></select>
-          <button id="run" class="primary" disabled>运行分析</button>
+          <button id="run" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter" title="Ctrl / ⌘ + Enter" disabled><span id="run-label">运行分析</span></button>
         </div>
         <p class="hints" id="privacy"></p>
       </section>
@@ -36,8 +38,10 @@
         <div class="row"><h2>拜访简报</h2><span id="status" role="status">载入材料中</span></div>
         <nav id="views" aria-label="结果类别"></nav>
         <div id="notice" role="status" hidden></div>
+        <section id="changes" aria-label="补充带来的变化" hidden></section>
         <div id="body"></div>
         <details id="other"><summary id="aside-title"></summary><div id="aside-content"></div></details>
+        <a class="jump" href="#materials">↑ 返回材料</a>
         <div class="foot">点击来源标签核对原话。所有行动和草稿均需人工确认，不会自动发送。</div>
       </section>
     </div>

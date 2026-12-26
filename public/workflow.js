@@ -62,6 +62,38 @@ export function validatePlan(plan, current, people = contacts(current)) {
   return { facts: check(plan?.facts, 'facts'), actions: check(plan?.actions, 'actions'), drafts: check(plan?.drafts, 'drafts') };
 }
 
+// “明天下午发那个单子”能确定时间，但单凭这句话推不出清单的内容。
+// 在两条路径共同的出口处理，避免模型或本地模板把已经删掉的需求重新写回去。
+export function finishPlan(checked,current,state) {
+  const result = govern(checked,current,state);
+  const {owner,archive} = state.slots;
+  if (!owner || owner.hold) return result;
+  const request = current.find(r=>r.id===owner.id);
+  if (!/(?:那个|这个|那份|这份)?(?:单子|清单)/.test(request.text)) return result;
+  const scope = current.some(r=>{
+    const direct = ['chat','update'].includes(r.source) && /^(?:\d{1,2}:\d\d\s*)?邱主任/.test(r.text);
+    if (!direct && r.source!=='recording') return false;
+    if (state.pending.some(p=>p.id===r.id)) return false;
+    return /(?:材料|资料|人员|到场|图纸|设备|点位|接缝|影像)(?:的)?(?:单子|清单)|(?:清单|单子).{0,12}(?:列出|包括|包含|是指|就是|只要)|哪一年的资料|要资料的东西/.test(r.text);
+  });
+  if (scope) return result;
+
+  const refs=[owner.id];
+  result.facts.unshift({topic:'清单范围',status:'待核',text:'能确认对方要收到一份清单，但材料没有说明需要列哪些内容。',refs});
+  result.actions=result.actions.filter(a=>{
+    if (a.to==='team' && a.refs.includes(owner.id) && /清单|单子/.test(a.text)) return false;
+    return a.to!=='owner' || !/清单|单子|资料|点位|拍摄|到场|照片|对照|查阅/.test(a.text);
+  });
+  result.actions.unshift({to:'owner',due:owner.value,clarify:true,kind:'先澄清',text:'先向邱主任确认清单范围，再按要求整理。所示时间是对方希望收到清单的时间。',refs});
+  result.drafts=result.drafts.filter(d=>d.to!=='owner');
+  const archiveText = current.find(r=>r.id===archive?.id)?.text ?? '';
+  const onsite = /资料室/.test(archiveText) && /不能.*发|不准.*发/.test(archiveText);
+  const text='邱主任您好，想跟您确认一下，您说的单子具体需要列哪些内容？'+(onsite?'旧片按您的要求在资料室查阅，不用外发。':'');
+  const draft=validatePlan({drafts:[{to:'owner',text,refs:onsite?[owner.id,archive.id]:refs}]},current).drafts[0];
+  if (draft) result.drafts.unshift({...draft,kind:'澄清模板'});
+  return result;
+}
+
 // 无密钥时只提取有限的业务信号。无法解释的补充保留为待核原文，不模拟模型判断。
 export function localPlan({ current }) {
   const state = resolveState(current);
@@ -82,7 +114,7 @@ export function localPlan({ current }) {
   const ask = source('owner') ?? last(/明天下午发邱|列个清单发您/);
   const quote = source('partner');
   const split = last(/空着|各自写一个/);
-  if (seam) fact('坝面检查','明确', compare ? '按历史接缝点位对照新旧影像，先核对原片是否有位置标记。' : '核实接缝位置、检查范围及需要的影像。',seam,compare);
+  if (seam) fact('坝面检查',compare?'明确':'待核', compare ? '按历史接缝点位对照新旧影像，先核对原片是否有位置标记。' : '核实接缝位置、检查范围及需要的影像。',seam,compare);
   if (debris) fact('进水口','待核',`${depth ? '水深已有记录。' : '水深需核实。'} 先辨认水下物及缠绕位置，观察和清理分开评估。`,debris,snag,depth);
   if (estimate) fact('金额来源',denial?'分歧':'待核',`卡片记录“${estimate.text}”。${denial?'另有未听过该金额的记录。':''}不可直接作为业主预算或对外报价。`,estimate,denial,last(/没说是米/));
   if (contract) fact('采购路径','待核','核对维修框架是否覆盖查坝，不能默认代理已获委托。',contract);
@@ -101,5 +133,5 @@ export function localPlan({ current }) {
     drafts.push({to:'partner',text:`贺工您好，查坝按检查范围和点位单列核算。${split?'清理先留待评估，不计入本次小计。':''}${contract?'请发一下维修框架的服务清单和结算口径。':''}我们核实后再回复。`,refs});
   }
   if (demo || debris) actions.push({to:'team',due:'报价前',text:'请工程确认观察条件，研发评估工具适配性。演示不能替代现场可行性判断。',refs:ids(demo,debris)});
-  return govern(validatePlan({facts,actions,drafts},current),current,state);
+  return finishPlan(validatePlan({facts,actions,drafts},current),current,state);
 }

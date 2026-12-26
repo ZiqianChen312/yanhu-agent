@@ -80,3 +80,30 @@ test('内部金额混入估算任务时，从有效请求重建最小动作，�
   assert.doesNotMatch(JSON.stringify(pack),/邱主任|16万|K8/);
   assert.equal(result.drafts.length,1);
 });
+
+const sparse={chat:visit.chat.split('12 月 22 日｜贺旭')[0]};
+test('只剩“那个单子”：两条路径都先澄清，不能用产品说明猜测清单内容',async()=>{
+  let calls=0;
+  const model=await runAgent(sparse,async()=>{
+    calls++;
+    return {facts:[],actions:[{text:'发资料清单并安排对比可见光画面。',to:'owner',refs:['W2']}]};
+  });
+  assert.equal(calls,1);
+  for (const plan of [model,localPlan(prepare(sparse))]) {
+    assert.equal(plan.actions[0].kind,'先澄清');
+    assert.equal(plan.actions[0].due,'12月23日下午');
+    assert.equal(plan.drafts[0].kind,'澄清模板');
+    assert.match(plan.drafts[0].text,/具体需要列哪些内容/);
+    assert.deepEqual(plan.drafts[0].refs,['W2','W8']);
+    assert.doesNotMatch(plan.drafts[0].text,/到场人员|清理|可见光|点位|年份/);
+  }
+});
+test('澄清模式尊重暂停、资料限制删除和后来明确的清单范围',()=>{
+  const plan=update=>localPlan(prepare({...sparse,update}));
+  assert.equal(plan('邱主任：资料清单暂停。').drafts.length,0);
+  assert.equal(plan('贺工猜测：邱主任说的可能是人员清单。').drafts[0].kind,'澄清模板');
+  assert.notEqual(plan('邱主任：单子只要列出接缝资料和到场人员。').drafts[0].kind,'澄清模板');
+  const short=localPlan(prepare({chat:sparse.chat.split('17:18')[0]}));
+  assert.deepEqual(short.drafts[0].refs,['W2']);
+  assert.doesNotMatch(short.drafts[0].text,/资料室/);
+});
