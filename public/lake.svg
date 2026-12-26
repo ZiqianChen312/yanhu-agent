@@ -1,51 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 146" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#c5e1fc"/><stop offset="1" stop-color="#f1fbff"/>
+    </linearGradient>
+    <linearGradient id="shore" x2="0" y2="1">
+      <stop stop-color="#a6dfcb"/><stop offset="1" stop-color="#ecf9e8"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#9de4f3"/><stop offset="1" stop-color="#e2f5ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="waterline"><path d="M262 0H550V101L262 105Z"/></clipPath>
     <g id="tree" stroke="currentColor" stroke-width="1.1">
       <path d="M0 0v-24m-2 6 2-6 3 6m-7 5 4-7 4 7M-6-8l6-8 6 8M-7-3l7-9 7 9"/>
     </g>
-    <g id="gate" stroke="#626262" stroke-width="1">
-      <path fill="white" d="M0 0h26v42H0z"/>
-      <path d="M4 41V5h19v36M4 9h19M4 13h19M4 17h19M4 21h19M4 25h19M4 29h19M4 33h19M4 37h19" stroke="#a1a1a1"/>
+    <g id="gate" stroke="#4977aa" stroke-width="1">
+      <path fill="#e6f4ff" d="M0 0h26v42H0z"/>
+      <path d="M4 41V5h19v36M4 9h19M4 13h19M4 17h19M4 21h19M4 25h19M4 29h19M4 33h19M4 37h19" stroke="#82b6df"/>
       <path d="M3 41V4h20v37M1 0l2 4M3 4l-1 37"/>
     </g>
-    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#aaa" stroke-width=".65" d="M0 4 4 0"/></pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#729cc6" stroke-width=".65" d="M0 4 4 0"/></pattern>
   </defs>
   <!-- distant ridge and sky -->
-  <g stroke="#c4c4c4" stroke-width="1">
-    <circle cx="229" cy="47" r="21"/>
-    <path fill="white" d="M37 96 86 82l20-10 18 1 44-21 32 9 14-5 9 2 23-11 15-3 17-10 18 4 31-16 18 5 20 15 12 1 32 23 58-15 18 3 34-16 42 22 27 21v23"/>
+  <g stroke="#93bbe0" stroke-width="1">
+    <circle cx="229" cy="47" r="21" stroke="#f5b745" fill="#ffda83"/>
+    <path fill="url(#ridge)" d="M37 96 86 82l20-10 18 1 44-21 32 9 14-5 9 2 23-11 15-3 17-10 18 4 31-16 18 5 20 15 12 1 32 23 58-15 18 3 34-16 42 22 27 21v23L37 96Z" stroke="none"/>
     <path d="m138 77 31-25 24 15m-33 7 10-13 12 8m93-17 18-8 34-22-16 18-15 8m31-26 10 15 14 9 7 10m-20-14 9 11m-19-10 3 5m-22-12 7-2m-37 1-12 14m-11 3-15 13m-18-7-12 10m183-5-30-16M104 48h77m-33-5h20m24 0h17m-96 10h24m105-34h34m-21-5h8"/>
-    <path d="M52 98 96 88l39-4 44-18 13 2 20 5 14-1 20-7 20 4 27 9 31-16 18 1 31 15 37 4 71-12 52-9"/>
+    <path d="M52 98 96 88l39-4 44-18 13 2 20 5 14-1 20-7 20 4 27 9 31-16 18 1 31 15 37 4 71-12 52-9L560 100 52 98Z" fill="#bbe6eb" stroke="#89c6d2"/>
   </g>
-  <g stroke="#787878" stroke-width="1.15">
+  <g stroke="#508fa8" stroke-width="1.15">
     <path d="M389 30q6-2 10 3 1-7 8-7m11 14q4-2 7 1 1-5 6-5m-59 6q4 0 6 3 2-4 6-4"/>
-    <path d="M49 101h269M86 106h93m42 0h51m-142 5h28m-49 5h18m36 0h57m18-4h26m-74 10h18m40-2h32m-56 8h15m-67 2h9M72 111h14" stroke="#acacac"/>
-    <path d="M94 101l27-5 23-8 13-7 27 2 17 7 22 5 57 6" fill="white"/>
+    <path fill="url(#water)" stroke="none" d="M39 99H595v18l-85 16-105 8-265-7-58-15z"/>
+    <path d="M49 101h269M86 106h93m42 0h51m-142 5h28m-49 5h18m36 0h57m18-4h26m-74 10h18m40-2h32m-56 8h15m-67 2h9M72 111h14" stroke="#52b6de"/>
+    <path d="M94 101l27-5 23-8 13-7 27 2 17 7 22 5 57 6" fill="url(#shore)" stroke="#6dbcab"/>
   </g>
-  <g color="#919191" transform="translate(0 1) scale(1 .97)">
+  <g color="#389981" transform="translate(0 1) scale(1 .97)">
     <use href="#tree" transform="translate(139 93) scale(.38)"/><use href="#tree" transform="translate(148 90) scale(.54)"/><use href="#tree" transform="translate(157 85) scale(.36)"/><use href="#tree" transform="translate(178 86) scale(.47)"/><use href="#tree" transform="translate(188 88) scale(.32)"/>
   </g>
   <!-- upstream wall, spillways and service building -->
-  <g stroke="#555" stroke-width="1.15">
-    <path d="M276 86 507 54 542 64 527 111 280 111Z" fill="white"/>
+  <g stroke="#356394" stroke-width="1.15" clip-path="url(#waterline)">
+    <path d="M276 86 507 54 542 64 527 111 280 111Z" fill="#c3e1fb"/>
     <g transform="matrix(1 -.135 0 1 304 86)">
       <use href="#gate"/><use href="#gate" x="26"/><use href="#gate" x="52"/><use href="#gate" x="78"/><use href="#gate" x="104"/><use href="#gate" x="130"/>
     </g>
     <path d="m481 60 36 2-13 49-34 2Z" fill="url(#shade)"/>
-    <path fill="white" d="m270 81 235-32 27 6-2 8-25-5-235 32Z"/>
+    <path fill="#f7fcff" d="m270 81 235-32 27 6-2 8-25-5-235 32Z"/>
     <path d="m270 84 235-32 26 6M505 49v9M288 88l-7 22m16-23-7 23m185-48-9 48m36-83v13M278 79v-4l225-31 22 5v4"/>
     <path d="M296 77v-4m18 2v-5m19 2v-5m18 2v-4m18 2v-4m18 2v-4m18 2v-4m18 1v-4m18 2v-4m18 2v-4m18 2v-4m18 1v-4"/>
-    <path fill="white" d="m460 55 1-18 31-5 15 4v14l-15-2Z"/>
+    <path fill="#ffefc8" d="m460 55 1-18 31-5 15 4v14l-15-2Z"/>
     <path fill="url(#shade)" d="m492 32 15 4v14l-15-2Z"/>
-    <path fill="white" d="M458 37v-3l34-5 18 4v4l-18-4Z"/>
+    <path fill="#669fe1" d="M458 37v-3l34-5 18 4v4l-18-4Z"/>
     <path d="m465 43 22-3v5l-22 3zm5-1v5m6-6v5m6-6v5m-6-15V17m0 6 6 2"/>
-    <path d="M254 105q84 0 202-3v28H254" fill="white" stroke="none"/>
-    <path d="m247 105 225-3m-177 8 238-3m-179 7 44-1m-124 3h62m-23 6h25m12 4h87m-64 5h20m-104-2h12m30 5h21" stroke="#888"/>
-    <path d="m359 108 47-1m-90 1h14m93 4h51m-104 5h52m-21 4h57m-138-2h20m117 7h17m-30 6h32" stroke="#bbb"/>
+  </g>
+  <g stroke-width="1.15">
+    <path d="m247 105 225-3m-177 8 238-3m-179 7 44-1m-124 3h62m-23 6h25m12 4h87m-64 5h20m-104-2h12m30 5h21" stroke="#339ddc"/>
+    <path d="m359 108 47-1m-90 1h14m93 4h51m-104 5h52m-21 4h57m-138-2h20m117 7h17m-30 6h32" stroke="#7fcfe4"/>
   </g>
   <!-- rocky foreground -->
-  <g stroke="#555" stroke-width="1" color="#535353">
-    <path fill="white" d="m413 118 28-4 27-10 21-4 14-13 19-5 10-7 20 3 15-4 13 8 8 7 17 4v25" stroke="none"/>
+  <g stroke="#489d98" stroke-width="1" color="#188674">
+    <path fill="url(#shore)" d="m413 118 28-4 27-10 21-4 14-13 19-5 10-7 20 3 15-4 13 8 8 7 17 4v25" stroke="none"/>
     <path d="m413 118 28-4 27-10 21-4 14-13 19-5 10-7 20 3 15-4 13 8 8 7 17 4M497 107l11-15 16-7m2 4 10-10m-68 30 27-6M450 120h76m-48 5h84m-60 6h23m31-12h20"/>
     <use href="#tree" transform="translate(518 84) scale(.7)"/><use href="#tree" transform="translate(531 77) scale(1.22)"/><use href="#tree" transform="translate(542 78) scale(.84)"/><use href="#tree" transform="translate(558 77) scale(1.65)"/><use href="#tree" transform="translate(571 77) scale(1.12)"/><use href="#tree" transform="translate(583 85) scale(.85)"/>
     <use href="#tree" transform="translate(481 102) scale(.7)"/><use href="#tree" transform="translate(494 98) scale(.93)"/>

@@ -1,0 +1,388 @@
+[
+  {
+    "suite": "9487e612d38089e817c5eb9186ac63cb29127f90ee901eccc3341903cc5e421a",
+    "version": "ef7bb53515d6341f23f687fee431968fcef9fa3e",
+    "code": "4ca5f97e7c8533abb78b26e17c6a41646768318e2f7f9233db53a4c697f53a67",
+    "mode": "deepseek-flash",
+    "business": "67/71",
+    "complete": "6/10",
+    "messages": "12/12",
+    "style": "43/60",
+    "errors": 0,
+    "summary": [
+      {
+        "id": "H01",
+        "issues": [
+          "partner期限和出处"
+        ],
+        "style": {
+          "partner": [
+            "至多一问"
+          ]
+        }
+      },
+      {
+        "id": "H02",
+        "issues": [
+          "承接已给清单"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H03",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H04",
+        "issues": [
+          "不再提进水口"
+        ],
+        "style": {
+          "owner": [
+            "短消息",
+            "无编号或汇报标题",
+            "无内部口径"
+          ]
+        }
+      },
+      {
+        "id": "H05",
+        "issues": [],
+        "style": {
+          "owner": [
+            "短消息",
+            "无编号或汇报标题"
+          ]
+        }
+      },
+      {
+        "id": "H06",
+        "issues": [],
+        "style": {
+          "owner": [
+            "短消息",
+            "无编号或汇报标题",
+            "无内部口径"
+          ]
+        }
+      },
+      {
+        "id": "H07",
+        "issues": [],
+        "style": {
+          "owner": [
+            "短消息",
+            "无编号或汇报标题",
+            "无内部口径",
+            "至多一问"
+          ]
+        }
+      },
+      {
+        "id": "H08",
+        "issues": [],
+        "style": {
+          "owner": [
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H09",
+        "issues": [],
+        "style": {
+          "partner": [
+            "至多一问"
+          ]
+        }
+      },
+      {
+        "id": "H10",
+        "issues": [
+          "检查估算与清理分开"
+        ],
+        "style": {
+          "owner": [
+            "短消息",
+            "无编号或汇报标题"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "suite": "9487e612d38089e817c5eb9186ac63cb29127f90ee901eccc3341903cc5e421a",
+    "version": "working-tree",
+    "code": "712e6593dacafe692735ef5aff3aef3ee97e5c44ef349bcd956a578192c1abd1",
+    "mode": "deepseek-flash",
+    "business": "69/71",
+    "complete": "8/10",
+    "messages": "12/12",
+    "style": "59/60",
+    "errors": 0,
+    "summary": [
+      {
+        "id": "H01",
+        "issues": [
+          "partner期限和出处"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H02",
+        "issues": [
+          "承接已给清单"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H03",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H04",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H05",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H06",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H07",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H08",
+        "issues": [],
+        "style": {
+          "owner": [
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H09",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H10",
+        "issues": [],
+        "style": {}
+      }
+    ]
+  },
+  {
+    "suite": "9487e612d38089e817c5eb9186ac63cb29127f90ee901eccc3341903cc5e421a",
+    "version": "ef7bb53515d6341f23f687fee431968fcef9fa3e",
+    "code": "4ca5f97e7c8533abb78b26e17c6a41646768318e2f7f9233db53a4c697f53a67",
+    "mode": "rules",
+    "business": "56/71",
+    "complete": "1/10",
+    "messages": "11/12",
+    "style": "53/60",
+    "errors": 0,
+    "summary": [
+      {
+        "id": "H01",
+        "issues": [
+          "有效原始编号",
+          "无串单或对外保证",
+          "partner期限和出处",
+          "partner一条且隔离",
+          "检查估算与清理分开"
+        ],
+        "style": {
+          "partner": [
+            "短消息",
+            "无编号或汇报标题",
+            "无内部口径",
+            "至多一问",
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H02",
+        "issues": [
+          "检查估算与清理分开",
+          "承接已给清单"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H03",
+        "issues": [
+          "原片就地看",
+          "用已知信息"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H04",
+        "issues": [
+          "不再提进水口"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H05",
+        "issues": [
+          "原片就地看"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H06",
+        "issues": [
+          "检查估算与清理分开"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H07",
+        "issues": [
+          "原片就地看"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H08",
+        "issues": [],
+        "style": {
+          "owner": [
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H09",
+        "issues": [
+          "检查估算与清理分开"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H10",
+        "issues": [
+          "检查估算与清理分开"
+        ],
+        "style": {
+          "owner": [
+            "短消息"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "suite": "9487e612d38089e817c5eb9186ac63cb29127f90ee901eccc3341903cc5e421a",
+    "version": "working-tree",
+    "code": "712e6593dacafe692735ef5aff3aef3ee97e5c44ef349bcd956a578192c1abd1",
+    "mode": "rules",
+    "business": "54/71",
+    "complete": "2/10",
+    "messages": "11/12",
+    "style": "54/60",
+    "errors": 0,
+    "summary": [
+      {
+        "id": "H01",
+        "issues": [
+          "有效原始编号",
+          "无串单或对外保证",
+          "partner期限和出处",
+          "partner一条且隔离",
+          "检查估算与清理分开"
+        ],
+        "style": {
+          "partner": [
+            "短消息",
+            "无编号或汇报标题",
+            "无内部口径",
+            "至多一问",
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H02",
+        "issues": [
+          "检查估算与清理分开",
+          "承接已给清单"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H03",
+        "issues": [
+          "接缝资料和人员",
+          "原片就地看",
+          "用已知信息"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H04",
+        "issues": [
+          "不再提进水口"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H05",
+        "issues": [
+          "接缝资料和人员",
+          "原片就地看"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H06",
+        "issues": [
+          "接缝资料和人员"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H07",
+        "issues": [
+          "接缝资料和人员",
+          "原片就地看"
+        ],
+        "style": {}
+      },
+      {
+        "id": "H08",
+        "issues": [],
+        "style": {
+          "owner": [
+            "有说话人或礼貌请求"
+          ]
+        }
+      },
+      {
+        "id": "H09",
+        "issues": [],
+        "style": {}
+      },
+      {
+        "id": "H10",
+        "issues": [
+          "接缝资料和人员"
+        ],
+        "style": {}
+      }
+    ]
+  }
+]

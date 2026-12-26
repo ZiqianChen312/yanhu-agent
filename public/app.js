@@ -34,6 +34,7 @@ const paths = {
 function icon(key) {
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
+  svg.dataset.icon=key;
   svg.setAttribute('viewBox','0 0 24 24');
   svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');

@@ -88,7 +88,7 @@ export function finishPlan(checked,current,state) {
   result.drafts=result.drafts.filter(d=>d.to!=='owner');
   const archiveText = current.find(r=>r.id===archive?.id)?.text ?? '';
   const onsite = /资料室/.test(archiveText) && /不能.*发|不准.*发/.test(archiveText);
-  const text='邱主任您好，想跟您确认一下，您说的单子具体需要列哪些内容？'+(onsite?'旧片按您的要求在资料室查阅，不用外发。':'');
+  const text='邱主任，您说的单子具体需要列哪些内容？'+(onsite?'旧片我们到资料室看就行。':'');
   const draft=validatePlan({drafts:[{to:'owner',text,refs:onsite?[owner.id,archive.id]:refs}]},current).drafts[0];
   if (draft) result.drafts.unshift({...draft,kind:'澄清模板'});
   return result;
@@ -113,7 +113,7 @@ export function localPlan({ current }) {
   const demo = last(/矿泉水瓶|夹瓶子|演示的/);
   const ask = source('owner') ?? last(/明天下午发邱|列个清单发您/);
   const quote = source('partner');
-  const split = last(/空着|各自写一个/);
+  const split = last(/清.{0,14}(?:空着|留空)|各自写一个/);
   if (seam) fact('坝面检查',compare?'明确':'待核', compare ? '按历史接缝点位对照新旧影像，先核对原片是否有位置标记。' : '核实接缝位置、检查范围及需要的影像。',seam,compare);
   if (debris) fact('进水口','待核',`${depth ? '水深已有记录。' : '水深需核实。'} 先辨认水下物及缠绕位置，观察和清理分开评估。`,debris,snag,depth);
   if (estimate) fact('金额来源',denial?'分歧':'待核',`卡片记录“${estimate.text}”。${denial?'另有未听过该金额的记录。':''}不可直接作为业主预算或对外报价。`,estimate,denial,last(/没说是米/));
@@ -124,13 +124,29 @@ export function localPlan({ current }) {
   if (ask) {
     const refs = ids(ask,seam,debris,archive,compare);
     actions.push({to:'owner',due:due(ask.text),text:'将资料与到场人员清单直接发给业主，确认现场查阅方式。',refs});
-    const requests = [seam && '请帮忙标一下拟复看的接缝、上次拍摄年份与点位编号，便于逐点对照。',archive && '整套原片不用外发，我们按规定到资料室查阅。',debris && `进水口请协助确认发现位置、${depth?'水深测量条件':'水深'}和缠绕情况，有可分享的局部照片即可。`];
-    drafts.push({to:'owner',text:`邱主任您好，麻烦您协助核对以下内容：\n${requests.filter(Boolean).join('\n')}\n现场能否请熟悉点位的运行同事和资料保管人配合？具体时间再和您确认。`,refs});
+    // 用销售自己的下一步串起资料、人员和现场工作；不要求客户再做一份清单。
+    const lines=[];
+    if (seam && compare) lines.push('麻烦您找一下上次拍的接缝照片，最好能看出是哪年、在哪儿拍的，方便我们逐个点对照。');
+    else if (seam) lines.push('麻烦您帮忙在图上指一下这次要看的接缝。');
+    if (archive) lines.push(/资料室/.test(archive.text) ? '原片我们到资料室看就行。' : '原片我们在现场看就行。');
+    if (seam || debris) {
+      const location = seam ? '接缝的位置' : '进水口的位置';
+      lines.push('\n到时能请位熟悉现场的同事帮我们指一下'+location+'吗？');
+      if (debris) lines.push((seam?'进水口那团东西，':'')+'我们先看看是什么、缠在哪儿。');
+    }
+    if (!lines.length) lines.push('这份清单里，您希望我把哪些内容列进去？');
+    drafts.push({to:'owner',text:'邱主任，'+lines.join('').trim(),refs});
   }
   if (quote) {
-    const refs = ids(quote,split,contract);
+    const refs = ids(quote,split,contract,seam,debris);
     actions.push({to:'partner',due:due(quote.text),text:'回复估算请求。'+(split?'分列检查与清理。':'')+(contract?'向代理核实框架适用范围。':''),refs});
-    drafts.push({to:'partner',text:`贺工您好，查坝按检查范围和点位单列核算。${split?'清理先留待评估，不计入本次小计。':''}${contract?'请发一下维修框架的服务清单和结算口径。':''}我们核实后再回复。`,refs});
+    const lines=[seam?'查坝这块，我先按要复看的接缝给您估个数。':'我先把能估的部分算给您。'];
+    if (split) {
+      const reason=debris?'进水口那团东西还没看清，':'';
+      lines.push(reason+(/空着|留空/.test(split.text)?'清理费就按您说的先空着。':'清理费我再单独估。'));
+    }
+    if (contract) lines.push('\n您方便把维修框架里的服务清单发我一份吗？我看看里面包不包括查坝。');
+    drafts.push({to:'partner',text:'贺工，'+lines.join(''),refs});
   }
   if (demo || debris) actions.push({to:'team',due:'报价前',text:'请工程确认观察条件，研发评估工具适配性。演示不能替代现场可行性判断。',refs:ids(demo,debris)});
   return finishPlan(validatePlan({facts,actions,drafts},current),current,state);
